@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Quest - Certified Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="screen-intro" class="screen active">
+        <h1>PROJECT BRIEF</h1>
+        
+        <div class="intro-box">
+            <h3>🎯 Game Goal</h3>
+            <p>Your mission is to master <em>Encryption</em>, <em>Decryption</em>, and <em>Integrity</em> to save the agency's data.</p>
+        </div>
+
+        <div class="team-section">
+            <h3>👥 The Team</h3>
+            <ul class="team-list">
+                <li>
+                    <span class="member-name">AMMAR YASSER</span>
+                    <span class="matrix-id">A22EC3001</span>
+                </li>
+                <li>
+                    <span class="member-name">HAMDAN SALEH</span>
+                    <span class="matrix-id">A19EC0002</span>
+                </li>
+                <li>
+                    <span class="member-name">OSAMA HAMOOD</span>
+                    <span class="matrix-id">A19EC0002</span>
+                </li>
+                <li>
+                    <span class="member-name">MOQBEL</span>
+                    <span class="matrix-id">A19EC0002</span>
+                </li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+            <p style="margin-bottom: 5px;">Enter Username:</p>
+            <input type="text" id="player-name-input" class="input-box" placeholder="e.g. Ammar" style="margin-top:0;">
+            <button class="btn" onclick="startGame()">ENTER SYSTEM</button>
+        </div>
+    </div>
+
+    <div id="screen-home" class="screen">
+        <h1>CRYPTO QUEST</h1>
+        <p>⚠️ <strong>Incoming Transmission</strong> ⚠️</p>
+        <p>Welcome, <span class="display-name" style="color:var(--primary)">Agent</span>. Secret messages are being intercepted. We need you to protect our data.</p>
+        <button class="btn" onclick="navTo('screen-map')">START MISSION</button>
+    </div>
+
+    <div id="screen-map" class="screen">
+        <h2>Mission Select</h2>
+        <div id="map-buttons"></div>
+    </div>
+
+    <div id="screen-ch1" class="screen">
+        <h2>Mission 1: The Shift</h2>
+        <p class="story"><strong>Story:</strong> A spy needs to enter the base. The password is shifted by <strong>1 letter</strong> forward.</p>
+        <div class="game-area">
+            <p>Encrypted Password: <span class="cipher-text">BHFOU</span></p>
+            <input type="text" id="c1-input" class="input-box" placeholder="Type Decrypted Word">
+            <button class="btn" onclick="checkChapter1()">SUBMIT</button>
+        </div>
+        <div id="c1-feedback" class="feedback-area"></div>
+    </div>
+
+    <div id="screen-ch2" class="screen">
+        <h2>Mission 2: The Decision</h2>
+        <p class="story"><strong>Story:</strong> You are holding sensitive battle plans. You need to send them to HQ safely.</p>
+        <p>What should you do before sending?</p>
+        <button class="btn btn-outline" onclick="checkChapter2('encrypt')">ENCRYPT (Lock it)</button>
+        <button class="btn btn-outline" onclick="checkChapter2('decrypt')">DECRYPT (Unlock it)</button>
+        <div id="c2-feedback" class="feedback-area"></div>
+    </div>
+
+    <div id="screen-ch3" class="screen">
+        <h2>Mission 3: Integrity</h2>
+        <p class="story"><strong>Story:</strong> We received a message, but the digital fingerprints (hashes) don't match.</p>
+        <div class="hash-display">
+            Original: <span class="safe">A7F2</span><br>
+            Received: <span class="danger">A7F9</span>
+        </div>
+        <p>Was this message changed?</p>
+        <button class="btn btn-outline" onclick="checkChapter3('yes')">YES (It's changed)</button>
+        <button class="btn btn-outline" onclick="checkChapter3('no')">NO (It's safe)</button>
+        <div id="c3-feedback" class="feedback-area"></div>
+    </div>
+
+    <div id="screen-cert" class="screen">
+        <div class="cert-border">
+            <h1 style="color:#ffd700; margin-bottom: 5px;">🏆 MISSION ACCOMPLISHED 🏆</h1>
+            <p>This certifies that</p>
+            <h2 id="cert-name" style="font-size: 2rem; color: var(--primary); text-transform: uppercase;">AGENT NAME</h2>
+            <p>Has successfully mastered the basics of Cryptography.</p>
+            
+            <div class="advice-box">
+                <h3>💡 FINAL ADVICE</h3>
+                <p>"Security is a journey, not a destination. Always verify before you trust, and never share your private keys."</p>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">RESTART MISSION</button>
+    </div>
+
+    <div id="ai-feedback-box">
+        <span class="ai-avatar">🤖 AI Tutor:</span>
+        <span id="ai-text">Analyzing...</span>
+    </div>
+    
+    <button id="back-btn" class="btn btn-outline small-btn" onclick="navTo('screen-map')">Return to Map</button>
+
+</div>
+
+<script src="JavaScript.js"></script>
+</body>
+</html>
